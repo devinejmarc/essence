@@ -48,6 +48,7 @@ Python 3, aucune dépendance. Sorties : `pieces-as.json`, `fragments.json`, `eta
 ## Ce que ça ne fait pas
 
 - **Python uniquement.** Le lecteur est le module `ast` de Python. Pour d'autres langages il faut le remplacer (tree-sitter ferait l'affaire) ; le tri et la conversion, eux, ne dépendent pas du langage.
+- **Fonctions seulement.** Le lecteur ne parcourt que les `FunctionDef` : ni les classes, ni les valeurs par défaut des paramètres. Mesuré sur Splink — tout le savoir réglé, les seuils de comparaison de noms `0.92 / 0.88 / 0.70`, vit dans des `__init__` de classes. L'extracteur ne le voit pas, et le fragmenteur non plus.
 - **Le tri est une proposition, pas un verdict.** Ce sont des heuristiques, elles se trompent. « Ne dépose rien » range en charpente des fonctions qui agissent et qui sont de vraies pièces. À vous de trancher.
 - **Aucune feuille de route, aucun support.** C'est un outil que j'utilise et que je partage.
 
@@ -59,7 +60,7 @@ Trois retours précis, plus utiles qu'un avis :
 2. **La forme `exige` / `dépose` est-elle lisible** par quelqu'un qui ne l'a pas inventée ? Perd-elle quelque chose d'essentiel de la fonction d'origine ?
 3. **Quel langage vous manque ?** Ça me dira quand échanger le lecteur.
 
-Ouvrez une issue avec vos chiffres, même bruts.
+Ouvrez une issue avec vos chiffres, même bruts. Un exemple de retour chiffré : [issue #1](../../issues/1).
 
 ## Licence
 
